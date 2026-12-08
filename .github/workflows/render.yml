@@ -1,0 +1,40 @@
+name: render-video
+on:
+  workflow_dispatch:
+    inputs:
+      product:
+        description: "პროდუქტის JSON ან products/ ფაილის გზა"
+        required: true
+        default: "products/sample-ebay-sunset.json"
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q playwright numpy
+          python -m playwright install --with-deps chromium
+      - name: Prepare product
+        id: prep
+        env: { PRODUCT: "${{ inputs.product }}" }
+        run: echo "id=$(python prepare.py "$PRODUCT")" >> "$GITHUB_OUTPUT"
+      - name: Render
+        run: |
+          mkdir -p out
+          python music.py 15.5
+          python render.py data.json "out/${{ steps.prep.outputs.id }}.mp4"
+      - name: Publish file
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view videos >/dev/null 2>&1 || gh release create videos --title "videos" --notes "Rendered videos"
+          gh release upload videos "out/${{ steps.prep.outputs.id }}.mp4" --clobber
+          echo "URL: https://github.com/${{ github.repository }}/releases/download/videos/${{ steps.prep.outputs.id }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: out/*.mp4 }
