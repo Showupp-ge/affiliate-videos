@@ -34,7 +34,7 @@ jobs:
       - name: Render
         run: |
           mkdir -p out
-          python music.py 15.5
+          python music.py 15.5 "${{ steps.prep.outputs.id }}"
           python render.py data.json "out/${{ steps.prep.outputs.id }}.mp4"
       - name: Publish file
         env: { GH_TOKEN: "${{ github.token }}" }
