@@ -1,7 +1,7 @@
 name: render-video
 on:
   push:
-    paths: ["products/**.json"]
+    paths: ["products/*.json"]
   workflow_dispatch:
     inputs:
       product:
@@ -22,7 +22,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q playwright numpy
+          pip install -q playwright numpy pillow
           python -m playwright install --with-deps chromium
       - name: Prepare product
         id: prep
