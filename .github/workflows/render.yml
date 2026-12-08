@@ -42,5 +42,21 @@ jobs:
           gh release view videos >/dev/null 2>&1 || gh release create videos --title "videos" --notes "Rendered videos"
           gh release upload videos "out/${{ steps.prep.outputs.id }}.mp4" --clobber
           echo "URL: https://github.com/${{ github.repository }}/releases/download/videos/${{ steps.prep.outputs.id }}.mp4"
+      - name: Publish to media branch (direct mp4 link)
+        env: { GH_TOKEN: "${{ github.token }}", ID: "${{ steps.prep.outputs.id }}" }
+        run: |
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          for i in 1 2 3 4 5 6; do
+            rm -rf /tmp/media
+            if git clone -q --depth 1 --branch media "$REMOTE" /tmp/media 2>/dev/null; then :; else
+              mkdir -p /tmp/media && git -C /tmp/media init -q -b media && git -C /tmp/media remote add origin "$REMOTE"
+              echo "" > /tmp/media/.nojekyll
+            fi
+            cp "out/$ID.mp4" /tmp/media/
+            git -C /tmp/media -c user.name=ShowUpp -c user.email=info@showupp.ge add -A
+            git -C /tmp/media -c user.name=ShowUpp -c user.email=info@showupp.ge commit -qm "video $ID" || true
+            if git -C /tmp/media push -q origin media; then echo "MEDIA OK"; break; fi
+            sleep $((RANDOM % 10 + 3))
+          done
       - uses: actions/upload-artifact@v4
         with: { name: video, path: out/*.mp4 }
