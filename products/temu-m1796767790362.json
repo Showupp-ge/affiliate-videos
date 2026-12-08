@@ -1,0 +1,27 @@
+{
+  "id": "temu-m1796767790362",
+  "source": "https://share.temu.com/wcqn1RYLb5B",
+  "accent": "#ff6b9d",
+  "brand": "მიგნებები",
+  "image_urls": [
+    "repo:assets/temu-m1796767790362/0.jpg",
+    "repo:assets/temu-m1796767790362/1.jpg",
+    "repo:assets/temu-m1796767790362/2.jpg"
+  ],
+  "crops": [
+    null,
+    null,
+    null
+  ],
+  "hook": "ეს ნივთი ბევრს უნდა ჰქონდეს",
+  "name": "დღის მიგნება",
+  "chips": [
+    "Temu-ზე",
+    "პოპულარული",
+    "სასარგებლო"
+  ],
+  "uses": "სახლი · საჩუქარი · ყოველდღიურობა",
+  "cta": "ბმული პროფილშია",
+  "search": "Temu-ზე: temu",
+  "ad": "#ad · პარტნიორული ბმული"
+}
