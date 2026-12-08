@@ -1,5 +1,7 @@
 name: render-video
 on:
+  push:
+    paths: ["products/**.json"]
   workflow_dispatch:
     inputs:
       product:
@@ -14,6 +16,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Install
@@ -24,7 +27,10 @@ jobs:
       - name: Prepare product
         id: prep
         env: { PRODUCT: "${{ inputs.product }}" }
-        run: echo "id=$(python prepare.py "$PRODUCT")" >> "$GITHUB_OUTPUT"
+        run: |
+          if [ -z "$PRODUCT" ]; then PRODUCT=$(git diff --name-only HEAD~1 HEAD -- products | grep '\.json$' | tail -1); fi
+          echo "Product: $PRODUCT"
+          echo "id=$(python prepare.py "$PRODUCT")" >> "$GITHUB_OUTPUT"
       - name: Render
         run: |
           mkdir -p out
