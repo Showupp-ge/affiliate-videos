@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>საუკეთესო მიგნებები</title>
+<meta name="claude:search" content="A multilingual product showcase page that lists hand-picked online-store finds with a button to each store. Visitors switch between Georgian, Russian and Turkish, filter by category and search. Bright retail-window look with large product cards. Also known as an affiliate catalog or deals storefront.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lively shop window, quick to scan, honest about partner links
+   IDEA: a market-stall price-tag wall — each product a hanging tag
+   PICTURE: the product grid itself, big tiles with colour fields
+   COLOUR and TYPE: tangerine #ff5a1f dominant, ink #14110f, sky #2f6bff accent; Noto Sans Georgian + Inter
+   LAYOUT: slim header with language switch, hero band with search, chips, grid, honest footer */
+:root{color-scheme:light dark;--bg:light-dark(#fff8f2,#15110e);--card:light-dark(#ffffff,#211b17);--ink:light-dark(#14110f,#f6efe9);--mute:light-dark(#6b625b,#b9ada3);--hot:#ff5a1f;--sky:#2f6bff;--line:light-dark(#f0e2d6,#3a2f27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Georgian","Inter",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{font-weight:800;font-size:20px;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:8px 8px 8px 2px;background:var(--hot);display:inline-block;transform:rotate(-8deg)}
+.langs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{border:0;background:none;color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer;min-height:40px}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.langs button:focus-visible{outline:3px solid var(--sky)}
+</style>
+<header><div class="bar">
+  <div class="logo"><i></i><span id="brand">მიგნებები</span></div>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-l="ka">ქარ</button><button data-l="ru">Рус</button><button data-l="tr">Türkçe</button>
+  </div>
+</div></header>
+
+<style>
+.hero{background:var(--hot);color:#fff}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance;max-width:18ch}
+.hero p{margin:0 0 22px;max-width:60ch;font-size:17px;opacity:.95}
+.search{display:flex;gap:8px;max-width:560px}
+.search input{flex:1;min-height:48px;border:0;border-radius:12px;padding:0 16px;font-size:16px;color:#14110f;background:#fff}
+.search input:focus-visible{outline:3px solid #14110f}
+</style>
+<section class="band hero"><div class="wrap">
+  <h1 id="h1">ყოველდღე შერჩეული ნივთები საუკეთესო ფასად</h1>
+  <p id="lead">ვამოწმებთ და ვარჩევთ ნივთებს Amazon-იდან, eBay-დან, Temu-დან და Trendyol-იდან — თქვენ მხოლოდ საყვარელს ირჩევთ.</p>
+  <div class="search"><input id="q" type="search" placeholder="ძებნა…" aria-label="search"></div>
+</div></section>
+
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:20px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+.note{font-size:13px;color:var(--mute);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.pic{aspect-ratio:4/3;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;position:relative}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.pic b{font-size:44px;font-weight:800;color:#fff;opacity:.9}
+.tag{position:absolute;z-index:2;top:10px;left:10px;background:#fff;color:#14110f;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{margin:0;font-size:17px;line-height:1.3}
+.body p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.go{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.go:focus-visible{outline:3px solid var(--sky)}
+.empty{padding:40px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:18px}
+</style>
+<main class="band"><div class="wrap">
+  <div class="chips" id="chips"></div>
+  <p class="note" id="sample" hidden></p>
+  <div class="grid" id="grid"></div>
+</div></main>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{margin:0 0 6px;max-width:80ch}
+footer .made{color:var(--ink);font-weight:600;margin-top:12px}
+</style>
+<footer class="band"><div class="wrap">
+  <p id="disc">ზოგიერთი ბმული პარტნიორულია. ფასი თქვენთვის არ იცვლება.</p>
+  <p lang="en" style="font-size:13px">As an Amazon Associate I earn from qualifying purchases.</p>
+  <p class="made">დამზადებულია ShowUpp-ის მიერ</p>
+</div></footer>
+
+<script>
+{
+const API = 'https://redrive.app.n8n.cloud/webhook/aff-catalog';
+const T = {
+  ka:{brand:'მიგნებები',h1:'ყოველდღე შერჩეული ნივთები საუკეთესო ფასად',lead:'ვამოწმებთ და ვარჩევთ ნივთებს Amazon-იდან, eBay-დან, Temu-დან და Trendyol-იდან — თქვენ მხოლოდ საყვარელს ირჩევთ.',q:'ძებნა…',all:'ყველა',go:'ნახვა მაღაზიაში',empty:'ჯერ არაფერია — მალე დაემატება.',none:'ამ ძებნით ვერაფერი მოიძებნა.',sample:'ნიმუში: ასე გამოჩნდება პროდუქტები, როცა კატალოგი შეივსება.',disc:'ზოგიერთი ბმული პარტნიორულია. ფასი თქვენთვის არ იცვლება.',title:'საუკეთესო მიგნებები'},
+  ru:{brand:'Находки',h1:'Каждый день — отобранные вещи по лучшей цене',lead:'Мы проверяем и отбираем товары с Amazon, eBay, Temu и Trendyol — вам остаётся выбрать.',q:'Поиск…',all:'Все',go:'Смотреть в магазине',empty:'Пока пусто — скоро добавим.',none:'По запросу ничего не найдено.',sample:'Пример: так будут выглядеть товары, когда каталог наполнится.',disc:'Некоторые ссылки партнёрские. Цена для вас не меняется.',title:'Лучшие находки'},
+  tr:{brand:'Bulgular',h1:'Her gün seçilmiş ürünler, en iyi fiyatla',lead:'Amazon, eBay, Temu ve Trendyol'dan ürünleri inceleyip seçiyoruz — siz sadece beğendiğinizi alın.',q:'Ara…',all:'Tümü',go:'Mağazada gör',empty:'Henüz ürün yok — yakında eklenecek.',none:'Bu aramayla sonuç bulunamadı.',sample:'Örnek: katalog dolduğunda ürünler böyle görünecek.',disc:'Bazı bağlantılar ortaklık bağlantısıdır. Fiyat sizin için değişmez.',title:'En İyi Bulgular'}
+};
+const SAMPLE = [
+  {id:1,platform:'Temu',category:'სახლი',title:{ka:'ელექტრო ბოსტნეულის საჭრელი',ru:'Электроизмельчитель для овощей',tr:'Elektrikli sebze doğrayıcı'},desc:{ka:'ხახვი და ნიორი წამებში — USB-ით იმუხტება.',ru:'Лук и чеснок за секунды — заряжается от USB.',tr:'Soğan ve sarımsak saniyeler içinde — USB ile şarj.'},url:'#'},
+  {id:2,platform:'Amazon',category:'ავტო',title:{ka:'მაგნიტური ტელეფონის სამაგრი',ru:'Магнитный держатель для телефона',tr:'Mıknatıslı telefon tutucu'},desc:{ka:'ერთი ხელით მაგრდება ჰაერის გამწოვზე.',ru:'Крепится на дефлектор одной рукой.',tr:'Havalandırmaya tek elle takılır.'},url:'#'},
+  {id:3,platform:'eBay',category:'მოვლა',title:{ka:'სახის მასაჟის როლიკი',ru:'Роликовый массажёр для лица',tr:'Yüz masaj rulosu'},desc:{ka:'დილის რიტუალისთვის — ცივად შენახვაც შეიძლება.',ru:'Для утреннего ритуала — можно хранить в холоде.',tr:'Sabah rutini için — soğukta saklanabilir.'},url:'#'}
+];
+// Temu — მუდმივი ბარათი (ზოგადი პარტნიორული ბმული + ახალი მომხმარებლის კოდი)
+const TEMU = {id:'temu', platform:'Temu', category:'', image:'', url:'https://temu.to/k/ea6869qoxs4',
+  title:{ka:'Temu — ახალ მომხმარებელს −30%', ru:'Temu — новым покупателям −30%', tr:'Temu — yeni kullanıcılara −30%'},
+  desc:{ka:'ვიდეოში ნანახი ნივთი მოძებნეთ Temu-ზე. კოდი: rfc072401', ru:'Найдите вещь из видео на Temu. Код: rfc072401', tr:'Videodaki ürünü Temu\'da arayın. Kod: rfc072401'}};
+const PAL = [['#ff5a1f','#ffb347'],['#2f6bff','#7aa2ff'],['#0e9f6e','#6ee7b7'],['#c026d3','#f0abfc'],['#e11d48','#fda4af']];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang = 'ka', items = [], cat = '', isSample = false;
+try { const p = new URLSearchParams(location.search).get('lang'); const s = localStorage.getItem('aff-lang'); lang = p || s || ''; } catch (e) {}
+if (!T[lang]) { const n = (navigator.language || '').slice(0, 2); lang = n === 'ru' || n === 'kk' || n === 'hy' || n === 'az' ? 'ru' : n === 'tr' ? 'tr' : 'ka'; }
+const pick = (o) => (o && (o[lang] || o.ru || o.ka || o.tr)) || '';
+const q = document.getElementById('q');
+function setLang(l) {
+  lang = l; try { localStorage.setItem('aff-lang', l); } catch (e) {}
+  const t = T[l]; document.documentElement.lang = l === 'ka' ? 'ka' : l;
+  document.title = t.title;
+  for (const k of ['brand', 'h1', 'lead', 'disc']) document.getElementById(k).textContent = t[k];
+  q.placeholder = t.q;
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  render();
+}
+function render() {
+  const t = T[lang];
+  const cats = [...new Set(items.map(p => p.category).filter(Boolean))];
+  document.getElementById('chips').innerHTML = [['', t.all]].concat(cats.map(c => [c, c])).map(([v, l]) => '<button data-c="' + esc(v) + '" aria-pressed="' + (v === cat) + '">' + esc(l) + '</button>').join('');
+  const s = document.getElementById('sample'); s.hidden = !isSample; s.textContent = t.sample;
+  const term = q.value.trim().toLowerCase();
+  const list = items.filter(p => (!cat || p.category === cat) && (!term || (pick(p.title) + ' ' + pick(p.desc)).toLowerCase().includes(term)));
+  const g = document.getElementById('grid');
+  if (!items.length) { g.innerHTML = '<div class="empty">' + esc(t.empty) + '</div>'; return; }
+  if (!list.length) { g.innerHTML = '<div class="empty">' + esc(t.none) + '</div>'; return; }
+  g.innerHTML = list.map((p, i) => {
+    const c = PAL[i % PAL.length]; const title = pick(p.title);
+    const img = p.image && /^https:\/\//.test(p.image) ? '<img src="' + esc(p.image) + '" alt="' + esc(title) + '" loading="lazy" onerror="this.remove()">' : '';
+    return '<article class="card"><div class="pic" style="--c1:' + c[0] + ';--c2:' + c[1] + '">' + img + '<b>' + esc(title.slice(0, 1)) + '</b><span class="tag">' + esc(p.platform) + '</span></div>'
+      + '<div class="body"><h3>' + esc(title) + '</h3><p>' + esc(pick(p.desc)) + '</p>'
+      + '<a class="go" href="' + esc(p.url) + '" target="_blank" rel="sponsored noopener">' + esc(t.go) + '</a></div></article>';
+  }).join('');
+}
+document.querySelector('.langs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.l); });
+document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cat = b.dataset.c; render(); } });
+q.addEventListener('input', render);
+setLang(lang);
+fetch(API).then(r => r.json()).then(d => {
+  const ps = (d && d.products) || [];
+  items = [TEMU].concat(ps); isSample = false;
+  render();
+}).catch(() => { items = [TEMU]; isSample = false; render(); });
+}
+</script>
+</body>
+</html>
